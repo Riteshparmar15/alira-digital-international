@@ -144,18 +144,30 @@ h1.display {
 
 /* ---------- Header ---------- */
 .site-header {
-  backdrop-filter: var(--header-blur);
-  -webkit-backdrop-filter: var(--header-blur);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .site-header .nav {
   gap: var(--space-4);
+  background: rgba(248, 249, 252, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 30px rgba(10, 40, 45, 0.12);
 }
 
 .site-header .btn,
 .site-header .btn--green {
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   min-height: 44px;
+}
+
+.site-header .nav > .btn--green.is-active {
+  background: var(--color-primary-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 26%, transparent);
+}
+
+.site-header .logo {
+  border-radius: 999px;
 }
 
 .logo .logo-brand {
@@ -248,13 +260,37 @@ main > section.pad {
 
 .sec-head {
   display: grid;
-  gap: var(--space-3);
-  margin-bottom: var(--space-7);
-  max-width: 46rem;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: var(--space-4) clamp(28px, 5vw, 64px);
+  align-items: start;
+  margin-bottom: clamp(28px, 4vw, 48px);
+  max-width: none;
+}
+
+.sec-head .eyebrow,
+.sec-head .h2,
+.sec-head .muted,
+.sec-head > p {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.sec-head .eyebrow {
+  grid-column: 1 / -1;
 }
 
 .sec-head .h2 {
   margin: 0;
+  line-height: 1.06;
+  max-width: none;
+}
+
+.sec-head .muted,
+.sec-head > p {
+  margin: 0;
+  padding-top: 0.35rem;
+  max-width: 40ch;
+  justify-self: end;
 }
 
 /* ---------- Hero calm-down ---------- */
@@ -532,7 +568,10 @@ summary {
   }
 
   .sec-head {
-    margin-bottom: clamp(28px, 5vw, 40px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+    margin-bottom: clamp(24px, 5vw, 36px);
     max-width: none;
   }
 
@@ -540,6 +579,12 @@ summary {
   .sec-head .h2 {
     font-size: clamp(1.7rem, 6.2vw, 2.5rem);
     max-width: none;
+  }
+
+  .sec-head .muted,
+  .sec-head > p {
+    max-width: none;
+    justify-self: start;
   }
 
   .mobile-menu {
