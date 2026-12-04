@@ -7,7 +7,6 @@
     { "source": "/industries", "destination": "/#industries", "permanent": false },
     { "source": "/industries/:path*", "destination": "/#industries", "permanent": false },
     { "source": "/projects", "destination": "/#work", "permanent": false },
-    { "source": "/projects/:path*", "destination": "/#work", "permanent": false },
     { "source": "/about-us", "destination": "/#about", "permanent": false },
     { "source": "/contact", "destination": "/#contact", "permanent": false },
     { "source": "/areas-we-serve", "destination": "/#industries", "permanent": false },
@@ -17,8 +16,7 @@
     { "source": "/online-platform-development", "destination": "/#services", "permanent": false },
     { "source": "/mobile-app-development", "destination": "/#services", "permanent": false },
     { "source": "/ai-agents-automation", "destination": "/#services", "permanent": false },
-    { "source": "/blog", "destination": "/#top", "permanent": false },
-    { "source": "/blog/:path*", "destination": "/#top", "permanent": false }
+    { "source": "/blog", "destination": "/#top", "permanent": false }
   ],
   "headers": [
     {
@@ -63,9 +61,5 @@
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
-  ],
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/404.html", "status": 404 }
   ]
 }
