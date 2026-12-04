@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var r=document.documentElement;r.classList.add('js');try{var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var isRel=(nav&&nav.type==='reload')||(performance.navigation&&performance.navigation.type===1);if(isRel){sessionStorage.removeItem('pd-seen');if(window.location.pathname!=='/'&&window.location.pathname!=='/index.html'){window.location.replace('/');return}}if(sessionStorage.getItem('pd-seen'))r.classList.add('no-loader');var t=sessionStorage.getItem('pd-trans');if(t){r.classList.add('is-entering');window.__pdTrans=t;sessionStorage.removeItem('pd-trans')}}catch(e){}})()</script>
+<script>(function(){var r=document.documentElement;r.classList.add('js');try{var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var isRel=(nav&&nav.type==='reload')||(performance.navigation&&performance.navigation.type===1);if(isRel&&'scrollRestoration' in history){history.scrollRestoration='manual'}if(sessionStorage.getItem('pd-seen'))r.classList.add('no-loader');var t=sessionStorage.getItem('pd-trans');if(t){r.classList.add('is-entering');window.__pdTrans=t;sessionStorage.removeItem('pd-trans')}}catch(e){}})()</script>
 <title>Multi-Agent RFQ &amp; Operations Copilot: Meridian Case Study | Alira Digital</title>
 <meta name="description" content="How Alira Digital engineered a multi-agent AI RFQ and operations copilot for Meridian Industrial Supply across Mumbai and Singapore: PDF BOQ extraction, private RAG SKU matching, live ERP stock checks, and human-in-the-loop approvals.">
 <link rel="canonical" href="/projects/ai-operations-copilot">
@@ -91,9 +91,9 @@
     </ul>
     <div class="mm-foot">
       <span>Website Design &amp; Development · International clients</span>
-      <a href="https://wa.me/919313512434" target="_blank" rel="noopener">+91 9313512434</a>
+      <a href="https://wa.me/919313512434" target="_blank" rel="noopener noreferrer">+91 9313512434</a>
       <span>info.aliradigital@gmail.com</span>
-      <div class="foot-social"><a class="fs-wa" href="https://wa.me/919313512434" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a></div>
+      <div class="foot-social"><a class="fs-wa" href="https://wa.me/919313512434" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a></div>
     </div>
   </div>
 <main class="cs cs--ai" style="--acc:#0EA5E9;--acc2:#E0F2FE;--accd:#0C4A6E">
@@ -179,10 +179,10 @@
       <div class="story-dev">
         <div class="story-sticky">
           <div class="dv dv--browser"><div class="bw-bar"><i></i><i></i><i></i><span>Meridian Copilot</span></div><div class="dv-screen">
-            <figure class="dv-shot is-on" data-shot="0"><img src="/assets/img/ai-copilot-dash.webp" alt="Command Center live RFQ pipeline" loading="lazy"><span class="dv-spot" style="left:18%;top:32%;width:47%;height:34%"><em>Live multi-agent RFQ queue</em></span></figure>
-            <figure class="dv-shot" data-shot="1"><img src="/assets/img/ai-rfq-extraction.webp" alt="BOQ PDF extraction and SKU matching" loading="lazy"><span class="dv-spot" style="left:50%;top:37.5%;width:47%;height:8%"><em>Low-confidence row flagged for review</em></span></figure>
-            <figure class="dv-shot" data-shot="2"><img src="/assets/img/ai-approval-flow.webp" alt="Approval gate and margin check" loading="lazy"><span class="dv-spot" style="left:64.5%;top:16.5%;width:33%;height:11.5%"><em>Margin floor &amp; policy verified</em></span></figure>
-            <figure class="dv-shot" data-shot="3"><img src="/assets/img/ai-agent-evals.webp" alt="Agent trace and eval benchmarks" loading="lazy"><span class="dv-spot" style="left:17%;top:25%;width:46%;height:72%"><em>Deterministic tool-call trace</em></span></figure>
+            <figure class="dv-shot is-on" data-shot="0"><img src="/assets/img/ai-copilot-dash.webp" alt="Command Center live RFQ pipeline" loading="lazy" width="1540" height="940"><span class="dv-spot" style="left:18%;top:32%;width:47%;height:34%"><em>Live multi-agent RFQ queue</em></span></figure>
+            <figure class="dv-shot" data-shot="1"><img src="/assets/img/ai-rfq-extraction.webp" alt="BOQ PDF extraction and SKU matching" loading="lazy" width="1540" height="940"><span class="dv-spot" style="left:50%;top:37.5%;width:47%;height:8%"><em>Low-confidence row flagged for review</em></span></figure>
+            <figure class="dv-shot" data-shot="2"><img src="/assets/img/ai-approval-flow.webp" alt="Approval gate and margin check" loading="lazy" width="1540" height="940"><span class="dv-spot" style="left:64.5%;top:16.5%;width:33%;height:11.5%"><em>Margin floor &amp; policy verified</em></span></figure>
+            <figure class="dv-shot" data-shot="3"><img src="/assets/img/ai-agent-evals.webp" alt="Agent trace and eval benchmarks" loading="lazy" width="1540" height="940"><span class="dv-spot" style="left:17%;top:25%;width:46%;height:72%"><em>Deterministic tool-call trace</em></span></figure>
           </div></div>
           <div class="dv-ui"><div class="dv-dots" role="group" aria-label="Walkthrough steps"><button type="button" class="dv-dot is-on" data-go="0" aria-label="Go to step 1"></button><button type="button" class="dv-dot" data-go="1" aria-label="Go to step 2"></button><button type="button" class="dv-dot" data-go="2" aria-label="Go to step 3"></button><button type="button" class="dv-dot" data-go="3" aria-label="Go to step 4"></button></div><div class="dv-bar"><i></i></div></div>
         </div>
@@ -266,7 +266,7 @@
     <div class="sec-head">
       <span class="eyebrow">How we built it</span>
       <h2 class="h2" data-split>Same discipline, built for AI reliability.</h2>
-      <p class="body-l">Every AI system starts by benchmarking your real historical documents before writing agent prompts. <a class="link-arrow" href="/ai-agents-automation#process">See our 7-step AI build process <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <p class="body-l">Every AI system starts by benchmarking your real historical documents before writing agent prompts. <a class="link-arrow" href="/#process">See our 7-step AI build process <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
     <ol class="prs" data-prs><span class="prs-line" aria-hidden="true"><i></i></span><li class="pr" data-reveal><span class="pr-dot"><i>1</i></span><h3 class="h4">Document &amp; ERP audit</h3><p>Analysed 120 past PDF BOQs, WhatsApp threads and pricing margin rules across Mumbai &amp; SG.</p></li><li class="pr" data-reveal><span class="pr-dot"><i>2</i></span><h3 class="h4">RAG &amp; guardrail design</h3><p>Indexed 18,420 SKUs into pgvector and locked deterministic ERP pricing and approval boundaries.</p></li><li class="pr" data-reveal><span class="pr-dot"><i>3</i></span><h3 class="h4">Shadow evals &amp; UI</h3><p>Ran the multi-agent graph in shadow mode until extraction hit 98.4% match accuracy with zero hallucinated SKUs.</p></li><li class="pr" data-reveal><span class="pr-dot"><i>4</i></span><h3 class="h4">Launch &amp; monitoring</h3><p>Trained sales engineers on the Approval Console and enabled continuous nightly eval telemetry.</p></li></ol>
     <div class="svc-links">
@@ -296,10 +296,10 @@
     <a class="np" href="/projects/fitcom-gym-app" style="--nacc:#F28C28" data-cursor="Open">
       <span class="np-k"><span class="eyebrow">Next project</span><span class="np-c">Online Platform + Mobile App · India</span></span>
       <span class="np-t">Fitcom Fitness</span>
-      <span class="np-img"><img src="/assets/img/fitcom-hero.webp" alt="Fitcom Fitness GYM Member System" loading="lazy"></span>
+      <span class="np-img"><img src="/assets/img/fitcom-hero.webp" alt="Fitcom Fitness GYM Member System" loading="lazy" width="990" height="1000"></span>
       <span class="np-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </a>
-    <div class="np-row"><a href="/projects/waste-management-erp" class="np-mini"><img src="/assets/img/waste-inventory.webp" alt="" loading="lazy"><span>Apex Enviro Solutions<small>Industrial ERP System</small></span></a><a href="/projects/travel-agency-erp" class="np-mini"><img src="/assets/img/travel-dash.webp" alt="" loading="lazy"><span>Voyage Global Tours<small>Cross-Border Travel ERP</small></span></a><a class="np-all" href="/projects">All projects <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="np-row"><a href="/projects/waste-management-erp" class="np-mini"><img src="/assets/img/waste-inventory.webp" alt="" loading="lazy" width="1543" height="999"><span>Apex Enviro Solutions<small>Industrial ERP System</small></span></a><a href="/projects/travel-agency-erp" class="np-mini"><img src="/assets/img/travel-dash.webp" alt="" loading="lazy" width="1453" height="913"><span>Voyage Global Tours<small>Cross-Border Travel ERP</small></span></a><a class="np-all" href="/projects">All projects <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
 
@@ -314,7 +314,7 @@
           <h2 data-split>Ready to put AI agents to work in your business?</h2>
           <div class="btn-row">
             <a class="btn btn--green" href="/contact" data-magnetic>Let's talk <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-            <a class="btn btn--light" href="https://wa.me/919313512434" target="_blank" rel="noopener" data-magnetic>WhatsApp Now <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+            <a class="btn btn--light" href="https://wa.me/919313512434" target="_blank" rel="noopener noreferrer" data-magnetic>WhatsApp Now <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
           </div>
         </div>
         <div class="contact-lines">
@@ -359,10 +359,10 @@
         <li><a href="/ai-agents-automation">AI Agents &amp; Automation</a></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
-        <li><a href="https://wa.me/919313512434" target="_blank" rel="noopener">+91 9313512434</a></li>
+        <li><a href="tel:+919313512434">+91 9313512434</a></li>
         <li><a href="mailto:info.aliradigital@gmail.com">info.aliradigital@gmail.com</a></li>
-        <li><a class="foot-addr" href="https://maps.google.com/?q=Vadodara,+Gujarat,+India" target="_blank" rel="noopener">Vadodara, Gujarat, 390007, India</a></li>
-        <li class="foot-social"><a class="fs-wa" href="https://wa.me/919313512434" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a><a class="fs-fb" href="https://www.facebook.com/AliraDigital" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.6 2 14.4 2 11.9 2 10.2 3.5 10.2 6.3v2.2H7.5v3.7h2.7V22H14v-9.8h2.8l.4-3.7z"/></svg></a></li>
+        <li><a class="foot-addr" href="https://maps.google.com/?q=Vadodara,+Gujarat,+India" target="_blank" rel="noopener noreferrer">Vadodara, Gujarat, 390007, India</a></li>
+        <li class="foot-social"><a class="fs-wa" href="https://wa.me/919313512434" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a><a class="fs-fb" href="https://www.facebook.com/AliraDigital" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.6 2 14.4 2 11.9 2 10.2 3.5 10.2 6.3v2.2H7.5v3.7h2.7V22H14v-9.8h2.8l.4-3.7z"/></svg></a></li>
       </ul></div>
     </div>
     <p class="foot-areas"><b>Serving National &amp; International Businesses:</b> India (Vadodara HQ, Mumbai, Bengaluru, Delhi NCR, Ahmedabad, Pune) · United Kingdom (London) · United States (New York) · Canada (Toronto) · Japan (Tokyo) · UAE (Dubai) · Singapore</p>

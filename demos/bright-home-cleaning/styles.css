@@ -125,6 +125,10 @@ a {
   color: var(--brand-dark);
 }
 
+.nav-quote-m {
+  display: none;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -553,6 +557,10 @@ video {
 @media (max-width: 560px) {
   .nav .btn {
     display: none;
+  }
+
+  .nav-quote-m {
+    display: list-item;
   }
 }
 

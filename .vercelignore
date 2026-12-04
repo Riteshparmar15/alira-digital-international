@@ -1,0 +1,9 @@
+.git/
+.github/
+.gitignore
+scripts/
+*.bat
+*.md
+serve.py
+capture-manifest.json
+verification.json
