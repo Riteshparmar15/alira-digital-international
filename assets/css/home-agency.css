@@ -776,55 +776,91 @@ html {
 }
 
 .industry-tile {
-  --i: 0;
-  display: grid;
-  gap: 8px;
-  padding: 22px 20px;
-  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 18px;
   color: inherit;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface-elevated);
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.55s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 0.55s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color 0.25s ease,
-    background 0.25s ease;
-  transition-delay: calc(var(--i) * 40ms);
-}
-
-.industry-tile.is-in {
+  box-shadow: var(--shadow-xs);
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  transition:
+    transform 0.25s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
 .industry-tile:hover {
   transform: translateY(-4px);
+  box-shadow: var(--shadow-sm);
   border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
-  background: color-mix(in srgb, var(--color-primary) 6%, white);
+  background: color-mix(in srgb, var(--color-primary) 4%, white);
+}
+
+.industry-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .industry-tile .n {
   font-family: var(--f-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--color-primary-ink);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  flex-shrink: 0;
 }
 
-.industry-tile strong {
+.industry-tile h3 {
+  margin: 0;
   font-family: var(--f-display);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   font-weight: 750;
+  color: var(--color-text);
 }
 
-.industry-tile em {
-  font-style: normal;
-  color: var(--color-text-muted);
-  font-size: 0.92rem;
-  line-height: 1.45;
+.industry-tile p {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: 0.91rem;
+  line-height: 1.5;
+}
+
+.industry-tile-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--color-primary-ink);
+  text-decoration: none;
+}
+
+.industry-tile-cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+
+.industry-tile-cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.industry-tile-cta:hover svg {
+  transform: translateX(3px);
 }
 
 .industry-note {

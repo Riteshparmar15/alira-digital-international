@@ -7,6 +7,8 @@
     { "source": "/industries", "destination": "/#industries", "permanent": false },
     { "source": "/industries/:path*", "destination": "/#industries", "permanent": false },
     { "source": "/projects", "destination": "/#work", "permanent": false },
+    { "source": "/pricing", "destination": "/#pricing", "permanent": false },
+    { "source": "/book-call", "destination": "/#book-call", "permanent": false },
     { "source": "/about-us", "destination": "/#about", "permanent": false },
     { "source": "/contact", "destination": "/#contact", "permanent": false },
     { "source": "/areas-we-serve", "destination": "/#industries", "permanent": false },

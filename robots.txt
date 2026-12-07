@@ -1,3 +1,9 @@
-# Site intentionally withheld from indexing until production go-live (Phase 9).
+# Production crawl rules
 User-agent: *
-Disallow: /
+Allow: /
+
+# Keep demo sandbox and internal preview out of search
+Disallow: /demos/
+Disallow: /brand-preview.html
+
+Sitemap: https://aliradigital.com/sitemap.xml

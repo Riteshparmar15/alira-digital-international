@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Draft sitemap. Linked from robots.txt only after running scripts/go_live_seo.py -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aliradigital.com/</loc></url>
-  <url><loc>https://aliradigital.com/services</loc></url>
-  <url><loc>https://aliradigital.com/industries</loc></url>
-  <url><loc>https://aliradigital.com/projects</loc></url>
-  <url><loc>https://aliradigital.com/projects/corporate-websites</loc></url>
-  <url><loc>https://aliradigital.com/about-us</loc></url>
-  <url><loc>https://aliradigital.com/contact</loc></url>
-  <url><loc>https://aliradigital.com/website-design</loc></url>
-  <url><loc>https://aliradigital.com/areas-we-serve</loc></url>
-  <url><loc>https://aliradigital.com/demos/bright-home-cleaning/</loc></url>
+  <url><loc>https://aliradigital.com/india</loc></url>
+  <url><loc>https://aliradigital.com/us</loc></url>
+  <url><loc>https://aliradigital.com/uk</loc></url>
+  <url><loc>https://aliradigital.com/canada</loc></url>
+  <url><loc>https://aliradigital.com/australia</loc></url>
+  <url><loc>https://aliradigital.com/projects/prostaff-consulting</loc></url>
+  <url><loc>https://aliradigital.com/projects/katha-silver</loc></url>
+  <url><loc>https://aliradigital.com/projects/myworkhub</loc></url>
+  <url><loc>https://aliradigital.com/projects/shannons-cleaning</loc></url>
+  <url><loc>https://aliradigital.com/projects/previa-preschool</loc></url>
+  <url><loc>https://aliradigital.com/privacy-policy</loc></url>
 </urlset>
