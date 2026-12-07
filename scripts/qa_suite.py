@@ -234,11 +234,11 @@ def run_static_and_seo_checks(failures: list[str], passes: list[str]) -> None:
 
         # Honesty checks on homepage
         if route == "/":
-            check("home lists five classified projects", "Five projects, clearly classified." in raw and "Portfolio inventory (5 total)" in raw)
+            check("home presents best live projects without an inventory count", "Best Live Projects" in raw and "My best work, live and inspectable." in raw and "Portfolio inventory" not in raw)
             check("home does NOT mention false 'four live websites'", "four live" not in raw.lower() and "two demos" not in raw.lower())
             check("home has proposed positioning", "Websites Built to" in raw and "Generate Business." in raw)
             check("home has founder Ritesh Parmar", "Ritesh Parmar" in raw and "ritesh-cutout.webp" in raw)
-            check("home has indicative pricing", "$249" in raw and "$449" in raw and "$699" in raw)
+            check("home has indicative pricing", "$349" in raw and "$449" in raw and "$699" in raw)
             check("home has discovery call booking form", 'id="discoveryForm"' in raw)
             check("home links to all 5 country pages", all(f'href="/{c}"' in raw for c in ("india", "us", "uk", "canada", "australia")))
             check("home links to all 5 selected projects", all(f'href="/projects/{s}"' in raw for s in ("prostaff-consulting", "katha-silver", "myworkhub", "shannons-cleaning", "previa-preschool")))

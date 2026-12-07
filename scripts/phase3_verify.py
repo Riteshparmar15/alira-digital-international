@@ -9,7 +9,7 @@ print("extra close before main:", "</div>\n  </div>\n  <main>" in idx.replace("\
 print("pricing exists:", (root / "pricing" / "index.html").exists())
 pricing = (root / "pricing" / "index.html").read_text(encoding="utf-8")
 print("pricing title ok:", "Website Development Pricing" in pricing)
-print("pricing packages:", pricing.count("$249") + pricing.count("$449") + pricing.count("$699"))
+print("pricing packages:", pricing.count("$349") + pricing.count("$449") + pricing.count("$699"))
 
 # detect possible double mobile-menu close across pages
 bad = []

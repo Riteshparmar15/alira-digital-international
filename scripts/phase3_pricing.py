@@ -7,7 +7,7 @@ text = path.read_text(encoding="utf-8")
 text = re.sub(r"<title>.*?</title>", "<title>Website Development Pricing | Alira Digital</title>", text, count=1, flags=re.S)
 text = re.sub(
     r'<meta name="description" content="[^"]*">',
-    '<meta name="description" content="Transparent website development packages from Alira Digital. Starter $249, Business $449 and Premium $699 starting prices in USD. Hosting and domain billed separately.">',
+    '<meta name="description" content="Transparent website development packages from Alira Digital. Starter $349, Business $449 and Premium $699 starting prices in USD. Hosting and domain billed separately.">',
     text,
     count=1,
 )
@@ -21,7 +21,7 @@ text = re.sub(
 )
 text = re.sub(
     r'<meta property="og:description" content="[^"]*">',
-    '<meta property="og:description" content="Transparent website development packages starting at $249 USD. Clear deliverables, no unlimited revision promises.">',
+    '<meta property="og:description" content="Transparent website development packages starting at $349 USD. Clear deliverables, no unlimited revision promises.">',
     text,
     count=1,
 )
@@ -53,8 +53,8 @@ MAIN = '''<main>
   <div class="wrap">
     <div class="price-preview">
       <article class="price-card" data-reveal>
-        <span class="plan">Starter — $249</span>
-        <p class="amount">$249 <small>starting</small></p>
+        <span class="plan">Starter — $349</span>
+        <p class="amount">$349 <small>starting</small></p>
         <ul>
           <li>Up to 3 pages</li>
           <li>Responsive design</li>

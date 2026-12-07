@@ -330,7 +330,7 @@ MAIN = r'''<main>
         <div class="price-preview">
           <article class="price-card" data-reveal>
             <span class="plan">Starter</span>
-            <p class="amount">$249 <small>starting</small></p>
+            <p class="amount">$349 <small>starting</small></p>
             <ul>
               <li>Up to 3 pages</li>
               <li>Responsive design</li>

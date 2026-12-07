@@ -28,7 +28,7 @@ def org_graph(extra_nodes: list[dict]) -> str:
         "slogan": "Websites Built to Generate Business.",
         "telephone": "+91 9313512434",
         "email": "info.aliradigital@gmail.com",
-        "priceRange": "Starting from $249 USD",
+        "priceRange": "Starting from $349 USD",
         "founder": {
             "@type": "Person",
             "@id": f"{ORIGIN}/#ritesh",
@@ -630,7 +630,7 @@ COUNTRY_PAGES = [
         "lead": "From our studio in Vadodara, Gujarat, we build fast, mobile-first websites for Indian service businesses, professional firms, and D2C brands across Mumbai, Bengaluru, Delhi NCR, Ahmedabad, and Pune.",
         "timezone_title": "Same-Time-Zone IST Collaboration",
         "timezone_desc": "Direct WhatsApp, phone, Google Meet, and in-person/local alignment in IST—with zero outsourced middlemen between you and the team building your site.",
-        "currency_note": "Starting benchmarks are listed in USD ($249 / $449 / $699), with clear INR quotations provided on your discovery call.",
+        "currency_note": "Starting benchmarks are listed in USD ($349 / $449 / $699), with clear INR quotations provided on your discovery call.",
         "industries": [
             ("Professional & Consulting Firms", "Credible firm websites for advisory, staffing, legal, and CA practices that generate qualified calls."),
             ("D2C & Jewellery Storefronts", "Mobile-first e-commerce storefronts like Katha Silver built around collection discovery and checkout clarity."),
@@ -648,12 +648,12 @@ COUNTRY_PAGES = [
         "country": "United States",
         "cities": "New York · Austin · Chicago · Los Angeles · Nationwide US",
         "title": "Website Design & Development for US Businesses | Alira Digital",
-        "description": "Conversion-focused website design and development for US service businesses, contractors, consultants, and e-commerce brands—transparent USD starting packages from $249.",
+        "description": "Conversion-focused website design and development for US service businesses, contractors, consultants, and e-commerce brands—transparent USD starting packages from $349.",
         "h1": "Websites Built to Generate Business in the <span class=\"accent\">United States.</span>",
         "lead": "We design and build fast, mobile-first websites for US service companies, contractors, consultants, and retail brands—with transparent USD starting packages and clear delivery milestones.",
         "timezone_title": "US Morning & Evening Call Windows",
         "timezone_desc": "Structured discovery calls scheduled in US Eastern or Pacific windows, paired with async screen recordings and clear milestone previews.",
-        "currency_note": "All indicative starting packages are priced directly in USD: Starter ($249+), Business ($449+), and Premium ($699+).",
+        "currency_note": "All indicative starting packages are priced directly in USD: Starter ($349+), Business ($449+), and Premium ($699+).",
         "industries": [
             ("Home Services & Contractors", "Service-area and quote-ready websites for cleaning companies, trades, HVAC, plumbing, and landscaping teams."),
             ("Consultants & Staffing Agencies", "Authority-led sites structured to win discovery calls, following the approach used for Prostaff Consulting."),
@@ -661,7 +661,7 @@ COUNTRY_PAGES = [
         ],
         "faqs": [
             ("How do calls work across US and India time zones?", "We schedule 15-minute discovery calls during your US morning (EST/CST) or late-afternoon/evening (PST) overlap windows via Google Meet or Zoom."),
-            ("Are US website packages quoted in USD?", "Yes. Indicative starting packages begin at $249 USD (Starter), $449 USD (Business), and $699 USD (Premium), with final quotes confirmed in writing before work starts."),
+            ("Are US website packages quoted in USD?", "Yes. Indicative starting packages begin at $349 USD (Starter), $449 USD (Business), and $699 USD (Premium), with final quotes confirmed in writing before work starts."),
             ("Do I own my domain, hosting, and website code?", "Yes. Hosting and domains stay under your account and ownership (billed separately), and you retain full control of your site."),
         ],
     },
@@ -676,7 +676,7 @@ COUNTRY_PAGES = [
         "lead": "We build fast, trustworthy websites for UK service firms, local trades, clinics, and brands—engineered for mobile speed, clear enquiry flows, and clean on-page SEO.",
         "timezone_title": "Strong Daily UK–India Overlap",
         "timezone_desc": "Enjoy 4+ hours of overlapping working hours every weekday in GMT/BST—ideal for live discovery calls, staging reviews, and quick launch support.",
-        "currency_note": "Indicative packages start at $249 USD (Starter), $449 USD (Business), and $699 USD (Premium), with GBP invoice equivalents available upon request.",
+        "currency_note": "Indicative packages start at $349 USD (Starter), $449 USD (Business), and $699 USD (Premium), with GBP invoice equivalents available upon request.",
         "industries": [
             ("UK Trades & Local Services", "Clear service pages, coverage postcodes, and fast quote forms that turn local search clicks into phone and WhatsApp enquiries."),
             ("Professional & Advisory Firms", "Structured firm sites for legal, accounting, consulting, and recruitment practices across the UK."),
@@ -685,7 +685,7 @@ COUNTRY_PAGES = [
         "faqs": [
             ("Can we schedule calls during UK office hours?", "Yes. UK morning and early afternoon slots (GMT/BST) align directly with our afternoon/evening working hours in India."),
             ("Do your UK builds avoid unnecessary tracking cookies?", "Yes. We build lightweight sites without bloated third-party tracker scripts, helping keep pages fast and privacy-conscious."),
-            ("Are starting prices available in GBP?", "Public starting benchmarks are listed in USD ($249 / $449 / $699), and we can issue clear written proposals with GBP totals on request."),
+            ("Are starting prices available in GBP?", "Public starting benchmarks are listed in USD ($349 / $449 / $699), and we can issue clear written proposals with GBP totals on request."),
         ],
     },
     {
@@ -699,7 +699,7 @@ COUNTRY_PAGES = [
         "lead": "Alira Digital creates modern, mobile-first websites for Canadian home-service businesses, contractors, professional firms, and growing brands—focused on credibility and real enquiries.",
         "timezone_title": "Canadian EST & PST Scheduling",
         "timezone_desc": "Book a 15-minute discovery call in Eastern or Pacific morning/evening windows and review live progress staging links throughout your build.",
-        "currency_note": "Indicative starting estimates begin at $249 USD (Starter), $449 USD (Business), and $699 USD (Premium), with CAD equivalents available on proposal.",
+        "currency_note": "Indicative starting estimates begin at $349 USD (Starter), $449 USD (Business), and $699 USD (Premium), with CAD equivalents available on proposal.",
         "industries": [
             ("Cleaning, Trades & Home Services", "Clear service options, eco-conscious positioning, and direct estimate/call flows like our Shannon’s Cleaning Service Calgary build."),
             ("Consultants & B2B Services", "Credibility-first service structures built to convert referrals and search traffic into booked discovery calls."),
@@ -707,7 +707,7 @@ COUNTRY_PAGES = [
         ],
         "faqs": [
             ("How do projects work for clients in Toronto or Vancouver?", "We run a 4-stage flow—Discover, Design, Build, Launch—with calls in your preferred EST/PST slot and shared staging previews before go-live."),
-            ("What does a Canadian small business website typically cost?", "Starter sites start from $249 USD, multi-page Business websites from $449 USD, and extended Premium builds from $699 USD (CAD totals quoted on request)."),
+            ("What does a Canadian small business website typically cost?", "Starter sites start from $349 USD, multi-page Business websites from $449 USD, and extended Premium builds from $699 USD (CAD totals quoted on request)."),
             ("Can you redesign an existing slow or outdated website?", "Yes. Website Redesign is one of our core services—modernising structure, mobile usability, speed, and enquiry flows without starting your brand from scratch."),
         ],
     },
@@ -722,7 +722,7 @@ COUNTRY_PAGES = [
         "lead": "We design and develop fast, reliable websites for Australian trades, service businesses, studios, and growing brands—structured to turn local visitors into booked enquiries.",
         "timezone_title": "Natural Same-Day AEST / AWST Overlap",
         "timezone_desc": "With only 2.5 to 5.5 hours of difference between India and Australian cities, we collaborate across the same business day with rapid feedback loops.",
-        "currency_note": "Indicative packages start at $249 USD (Starter), $449 USD (Business), and $699 USD (Premium), with AUD equivalents provided on written proposals.",
+        "currency_note": "Indicative packages start at $349 USD (Starter), $449 USD (Business), and $699 USD (Premium), with AUD equivalents provided on written proposals.",
         "industries": [
             ("Australian Trades & Cleaning", "Clear service scopes, suburb coverage, and instant quote/WhatsApp/call pathways built for mobile customers."),
             ("Fitness, Wellness & Studios", "Class overviews, membership enquiries, and trial booking flows tailored for gyms and boutique studios."),
@@ -730,7 +730,7 @@ COUNTRY_PAGES = [
         ],
         "faqs": [
             ("Do Australian hours work well with your team?", "Yes. IST overlaps closely with Perth (AWST) and Sydney/Melbourne/Brisbane (AEST/AEDT) afternoons, making live discovery calls and same-day updates effortless."),
-            ("Can you quote in AUD as well as USD?", "Public benchmarks are published in USD ($249 / $449 / $699) for consistency, and written Australian quotations can reflect AUD equivalents."),
+            ("Can you quote in AUD as well as USD?", "Public benchmarks are published in USD ($349 / $449 / $699) for consistency, and written Australian quotations can reflect AUD equivalents."),
             ("Do you offer ongoing website support after launch?", "Yes. Website Maintenance & Support covers ongoing updates, fixes, and content additions after launch without locking you into inflated retainers."),
         ],
     },
@@ -829,7 +829,7 @@ def build_country_pages() -> None:
         <div class="sub-meta-grid">
           <div class="sub-meta-item"><span>Market Focus</span><strong>{html.escape(c['country'])}</strong></div>
           <div class="sub-meta-item"><span>Key Regions</span><strong>{html.escape(c['cities'])}</strong></div>
-          <div class="sub-meta-item"><span>Starting Packages</span><strong>$249 · $449 · $699 USD</strong></div>
+          <div class="sub-meta-item"><span>Starting Packages</span><strong>$349 · $449 · $699 USD</strong></div>
           <div class="sub-meta-item"><span>Delivery Process</span><strong>Discover → Design → Build → Launch</strong></div>
         </div>
       </div>
@@ -856,7 +856,7 @@ def build_country_pages() -> None:
             <span class="eyebrow">Indicative Starting Packages</span>
             <h3>Clear tiers before we start</h3>
             <ul>
-              <li><strong>Starter — $249 USD+:</strong> Up to 3 pages, responsive layout, contact form &amp; basic on-page SEO.</li>
+              <li><strong>Starter — $349 USD+:</strong> Up to 3 pages, responsive layout, contact form &amp; basic on-page SEO.</li>
               <li><strong>Business — $449 USD+:</strong> Up to 7 pages, custom design, conversion forms, structured SEO &amp; performance polish.</li>
               <li><strong>Premium — $699 USD+:</strong> Up to 12 pages, advanced custom UX/functionality, enhanced SEO &amp; priority support.</li>
             </ul>
@@ -949,7 +949,7 @@ def build_country_pages() -> None:
                 <label for="dc-package">Indicative Package</label>
                 <select id="dc-package" name="package">
                   <option value="business">Business Package — Starting $449 USD (Up to 7 pages)</option>
-                  <option value="starter">Starter Package — Starting $249 USD (Up to 3 pages)</option>
+                  <option value="starter">Starter Package — Starting $349 USD (Up to 3 pages)</option>
                   <option value="premium">Premium Package — Starting $699 USD (Up to 12 pages)</option>
                   <option value="custom">Custom E-Commerce / Redesign Quotation</option>
                 </select>

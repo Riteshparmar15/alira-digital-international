@@ -54,8 +54,8 @@ PRICING_MAIN = r'''<main>
   <div class="wrap">
     <div class="price-preview">
       <article class="price-card" data-reveal>
-        <span class="plan">Starter — $249</span>
-        <p class="amount">$249 <small>starting</small></p>
+        <span class="plan">Starter — $349</span>
+        <p class="amount">$349 <small>starting</small></p>
         <ul>
           <li>Up to 3 pages</li>
           <li>Responsive design</li>
@@ -240,7 +240,7 @@ CONTACT_MAIN = r'''<main>
         <div class="field" style="margin-top:18px">
           <label>Package interest <small style="font-weight:500;color:var(--color-text-muted)">(optional)</small></label>
           <div class="package-chips">
-            <label><input type="checkbox" name="today" id="pkg-starter" value="Interested in Starter ($249)"> Starter $249</label>
+            <label><input type="checkbox" name="today" id="pkg-starter" value="Interested in Starter ($349)"> Starter $349</label>
             <label><input type="checkbox" name="today" id="pkg-business" value="Interested in Business ($449)"> Business $449</label>
             <label><input type="checkbox" name="today" id="pkg-premium" value="Interested in Premium ($699)"> Premium $699</label>
             <label><input type="checkbox" name="today" id="pkg-custom" value="Need a custom quotation"> Custom quote</label>
@@ -341,7 +341,7 @@ def fix_pricing(path: Path):
     )
     text = text.replace(
         '<meta name="twitter:description" content="Answers to common questions about Alira Digital: custom ERP systems, AI agents, mobile apps and websites, cost and timelines, clients across India and worldwide and support after launch.">',
-        '<meta name="twitter:description" content="Transparent website development packages starting at $249 USD. Clear deliverables, no unlimited revision promises.">',
+        '<meta name="twitter:description" content="Transparent website development packages starting at $349 USD. Clear deliverables, no unlimited revision promises.">',
     )
     # Strip FAQPage schema block by replacing with slim Offer catalog — keep org only via simple breadcrumb fix
     text = re.sub(

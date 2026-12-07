@@ -50,7 +50,7 @@ check("home has main#main", 'id="main"' in h)
 check("home CTA contact", "/contact" in h)
 check("home CTA WhatsApp", "wa.me/919313512434" in h)
 check("home work demo link", "/demos/bright-home-cleaning/" in h)
-check("home pricing packages", "$249" in h and "$449" in h and "$699" in h)
+check("home pricing packages", "$349" in h and "$449" in h and "$699" in h)
 check("home no map-data", "map-data-BIkaf5qX" not in h)
 check("home nav Work / Pricing", 'href="/projects"' in h and 'href="/pricing"' in h)
 
