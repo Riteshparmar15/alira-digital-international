@@ -147,6 +147,7 @@
   var rIndustry = document.getElementById('wr-industry');
   var rMarket = document.getElementById('wr-market');
   var rChallenge = document.getElementById('wr-challenge');
+  var rNotes = document.getElementById('wr-notes');
 
   var rStatus = document.getElementById('wr-status');
   var rPreview = document.getElementById('wr-preview');
@@ -195,7 +196,8 @@
       'Website URL: ' + normalizedUrl,
       'Industry: ' + (rIndustry ? rIndustry.value : ''),
       'Target Market: ' + (rMarket ? rMarket.value : ''),
-      'Primary Website Challenge: ' + rChallenge.value.trim()
+      'Primary Website Challenge: ' + rChallenge.value.trim(),
+      'Additional Requirements: ' + (rNotes && rNotes.value.trim() ? rNotes.value.trim() : 'None specified')
     ].join('\n');
   }
 
@@ -261,8 +263,10 @@
     );
 
     if (mode === 'whatsapp') {
+      aliraTrack('website_review_submit', { channel: 'whatsapp' });
       window.open(waHref, '_blank', 'noopener,noreferrer');
     } else if (mode === 'email') {
+      aliraTrack('website_review_submit', { channel: 'email' });
       window.location.href = mailHref;
     }
   }
@@ -295,4 +299,56 @@
       }
     });
   }
+
+  /* ---------- 5. Privacy-First Conversion & Event Measurement (Section 18) ---------- */
+  function aliraTrack(eventName, detail) {
+    var payload = {
+      event: eventName,
+      detail: detail || {},
+      path: window.location.pathname,
+      ts: Date.now()
+    };
+    try {
+      var raw = sessionStorage.getItem('alira_events');
+      var list = raw ? JSON.parse(raw) : [];
+      list.push(payload);
+      if (list.length > 50) list = list.slice(-50);
+      sessionStorage.setItem('alira_events', JSON.stringify(list));
+    } catch (e) {}
+    try {
+      window.dispatchEvent(new CustomEvent('alira:track', { detail: payload }));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, detail || {});
+      } else if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: eventName, alira_detail: detail || {} });
+      }
+    } catch (e) {}
+  }
+
+  window.aliraTrack = aliraTrack;
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a, button') : null;
+    if (!a) return;
+    if (a.matches('[data-pricing-market]')) {
+      aliraTrack('pricing_interaction', { market: a.getAttribute('data-pricing-market') });
+    } else if (a.matches('[data-select-package]')) {
+      aliraTrack('pricing_interaction', { package: a.getAttribute('data-select-package') });
+    } else if (a.matches('.hero a[href="#website-review"]')) {
+      aliraTrack('cta_primary_click', { label: 'Get a Free Website Review' });
+    } else if (a.matches('.hero a[href="#work"]')) {
+      aliraTrack('cta_secondary_click', { label: 'Explore Our Work' });
+    } else if (a.matches('#dc-btn-wa, #dc-btn-email')) {
+      aliraTrack('discovery_call_submit', { channel: a.id === 'dc-btn-wa' ? 'whatsapp' : 'email' });
+    } else if (a.tagName === 'A') {
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('https://wa.me/') === 0) {
+        aliraTrack('whatsapp_click', { href: href.slice(0, 60) });
+      } else if (href.indexOf('mailto:') === 0) {
+        aliraTrack('email_click', { href: href.split('?')[0] });
+      } else if (href.indexOf('/projects/') !== -1) {
+        aliraTrack('portfolio_visit', { project: href });
+      }
+    }
+  });
 })();
