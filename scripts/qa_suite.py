@@ -46,6 +46,7 @@ PUBLIC_PAGES = [
     "/projects/shannons-cleaning/",
     "/projects/previa-preschool/",
     "/privacy-policy/",
+    "/terms-and-conditions/",
 ]
 
 ALL_TEST_ROUTES = PUBLIC_PAGES
@@ -234,17 +235,18 @@ def run_static_and_seo_checks(failures: list[str], passes: list[str]) -> None:
 
         # Honesty checks on homepage
         if route == "/":
-            check("home presents best live projects without an inventory count", "Best Live Projects" in raw and "My best work, live and inspectable." in raw and "Portfolio inventory" not in raw)
+            check("home organizes portfolio into Client Websites, Personal Products, and Independent Concept", "1. Client Websites" in raw and "2. Personal Products" in raw and "3. Independent Concept" in raw)
             check("home does NOT mention false 'four live websites'", "four live" not in raw.lower() and "two demos" not in raw.lower())
-            check("home has proposed positioning", "Websites Built to" in raw and "Generate Business." in raw)
+            check("home has proposed positioning", "Website Design &amp; Development for" in raw and "Businesses Ready to Grow." in raw)
             check("home has founder Ritesh Parmar", "Ritesh Parmar" in raw and "ritesh-cutout.webp" in raw)
             check("home has indicative pricing", "$349" in raw and "$449" in raw and "$699" in raw)
-            check("home has discovery call booking form", 'id="discoveryForm"' in raw)
+            check("home has discovery call booking form and website review form", 'id="discoveryForm"' in raw and 'id="reviewForm"' in raw)
             check("home links to all 5 country pages", all(f'href="/{c}"' in raw for c in ("india", "us", "uk", "canada", "australia")))
             check("home links to all 5 selected projects", all(f'href="/projects/{s}"' in raw for s in ("prostaff-consulting", "katha-silver", "myworkhub", "shannons-cleaning", "previa-preschool")))
-            check("home identifies Shannon as a personal concept", "Personal Concept" in raw and "not the business’s official website" in raw)
+            check("home identifies Shannon as an independent concept", "Independent Concept" in raw and "not the business’s official website" in raw)
             check("home industries has no duplicate marquee", "industry-marquee" not in raw)
-            check("home industries has 8 semantic h3 headings", raw.count("class=\"industry-tile\"") == 8 and raw.count("class=\"industry-tile-cta\"") == 8)
+            check("home industries has 3 primary customer segment cards", raw.count("class=\"segment-card\"") == 3)
+            check("home links to privacy policy and terms", 'href="/privacy-policy"' in raw and 'href="/terms-and-conditions"' in raw)
 
     # 3. Legacy ERP & blog pages keep noindex and zero redirect nav loops
     legacy = list(ROOT.glob("blog/*/*.html")) + [
@@ -398,9 +400,9 @@ def run_browser_qa(base_url: str, failures: list[str], passes: list[str]) -> Non
             p.wait_for_timeout(1100)
             p.screenshot(path=str(SCRATCH / shot_name), timeout=15000)
 
-        # Verify Industries cards are immediately visible (opacity 1), have h3 headings, and prefill brief on CTA click
+        # Verify Industries segment cards are visible, have h3 headings, and prefill brief on CTA click
         ind_check = p.evaluate("""() => {
-            const tiles = Array.from(document.querySelectorAll('#industries .industry-tile'));
+            const tiles = Array.from(document.querySelectorAll('#industries .segment-card'));
             return {
                 count: tiles.length,
                 allVisible: tiles.every(t => parseFloat(getComputedStyle(t).opacity) === 1),
@@ -408,13 +410,43 @@ def run_browser_qa(base_url: str, failures: list[str], passes: list[str]) -> Non
                 marketsVisible: parseFloat(getComputedStyle(document.getElementById('markets')).opacity) === 1
             };
         }""")
-        check("Industries has 8 visible h3 cards", ind_check["count"] == 8 and ind_check["allVisible"] and all(ind_check["headings"]), str(ind_check))
+        check("Industries has 3 visible segment h3 cards", ind_check["count"] == 3 and ind_check["allVisible"] and all(ind_check["headings"]), str(ind_check))
         check("Markets section visible under Industries", ind_check["marketsVisible"])
 
-        p.locator('[data-industry="Retail & E-Commerce"]').evaluate("el => el.click()")
+        # Test Pricing Market Toggle (USD -> INR -> USD)
+        p.locator('[data-pricing-market="inr"]').evaluate("el => el.click()")
+        p.wait_for_timeout(150)
+        inr_text = p.locator('[data-package-card="starter"] .amount-val').inner_text()
+        check("Pricing toggle switches to INR custom quote", "INR" in inr_text, inr_text)
+        p.locator('[data-pricing-market="usd"]').evaluate("el => el.click()")
+        p.wait_for_timeout(150)
+        usd_text = p.locator('[data-package-card="starter"] .amount-val').inner_text()
+        check("Pricing toggle switches back to $349 USD", usd_text.strip() == "$349", usd_text)
+
+        # Test Free Website Growth Review form validation & brief generation (default active tab)
+        p.locator('[data-lead-tab="review"]').evaluate("el => el.click()")
+        p.wait_for_timeout(150)
+        p.locator("#wr-btn-email").evaluate("el => el.click()")
+        p.wait_for_timeout(150)
+        wr_err = p.locator("#wr-status").inner_text()
+        check("Website Review form validates empty fields", "name" in wr_err.lower(), wr_err)
+        p.locator("#wr-name").fill("Alex Taylor")
+        p.locator("#wr-business").fill("Taylor Consulting")
+        p.locator("#wr-email").fill("alex@taylorconsulting.com")
+        p.locator("#wr-url").fill("taylorconsulting.com")
+        p.locator("#wr-challenge").fill("Need stronger mobile enquiry conversion.")
+        p.locator("#wr-btn-wa").evaluate("el => el.click()")
         p.wait_for_timeout(200)
+        wr_preview = p.locator("#wr-preview-text").inner_text()
+        check("Website Review form generates brief with normalized URL", "https://taylorconsulting.com/" in wr_preview, wr_preview)
+
+        # Switch to Discovery Call tab via industry CTA & verify pre-fill
+        p.locator('[data-industry="E-Commerce & Growing Brands"]').evaluate("el => el.click()")
+        p.wait_for_timeout(200)
+        call_tab_active = p.locator('[data-lead-panel="call"]').evaluate("el => el.classList.contains('is-active') && !el.hidden")
+        check("Industry CTA activates Discovery Call tab", call_tab_active)
         brief_prefill = p.locator("#dc-brief").input_value()
-        check("Industry CTA pre-fills booking brief", "Retail & E-Commerce" in brief_prefill, brief_prefill)
+        check("Industry CTA pre-fills booking brief", "E-Commerce & Growing Brands" in brief_prefill, brief_prefill)
         p.locator("#dc-brief").fill("")
 
         p.locator(".founder-panel").evaluate("el => el.scrollIntoView({behavior:'instant', block:'center'})")
@@ -452,7 +484,7 @@ def run_browser_qa(base_url: str, failures: list[str], passes: list[str]) -> Non
         )
 
         # Test clicking Starter package selects it in Discovery Call form
-        starter_btn = p.locator('[data-select-package="starter"]')
+        starter_btn = p.locator('#pricing [data-select-package="starter"]')
         starter_btn.evaluate("el => el.scrollIntoView({behavior:'instant', block:'center'})")
         p.wait_for_timeout(150)
         starter_btn.click(force=True, timeout=10000)
