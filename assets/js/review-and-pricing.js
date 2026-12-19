@@ -203,7 +203,10 @@
     ].join('\n');
   }
 
-  function handleReviewSubmit(mode) {
+  var isReviewSubmitting = false;
+
+  function handleReviewSubmit() {
+    if (isReviewSubmitting) return;
     var name = rName ? rName.value.trim() : '';
     var biz = rBiz ? rBiz.value.trim() : '';
     var email = rEmail ? rEmail.value.trim() : '';
@@ -237,51 +240,74 @@
       return;
     }
 
-    var dedupeKey = [name, email, validUrl, mode].join('|').toLowerCase();
+    var dedupeKey = [name, email, validUrl].join('|').toLowerCase();
     var now = Date.now();
     if (dedupeKey === lastSubmittedKey && now - lastSubmittedAt < 10000) {
-      showReviewStatus('Your website review request is already prepared below.', false);
+      showReviewStatus('Your website review request was already submitted.', false);
       return;
     }
-    lastSubmittedKey = dedupeKey;
-    lastSubmittedAt = now;
 
-    var text = buildReviewMessage(validUrl);
-    var smsHref = 'sms:' + SMS_NUMBER + '?&body=' + encodeURIComponent(text);
-    var mailHref = 'mailto:' + EMAIL_TO +
-      '?subject=' + encodeURIComponent('Free Website Growth Review — ' + biz) +
-      '&body=' + encodeURIComponent(text);
-
-    if (rPreviewText) rPreviewText.textContent = text;
-    if (rPreview) rPreview.classList.add('is-visible');
-    if (rSmsOpen) rSmsOpen.setAttribute('href', smsHref);
-    if (rMailOpen) rMailOpen.setAttribute('href', mailHref);
-
-    showReviewStatus(
-      'Thank you! Your website review request is ready — our team will connect with you shortly.',
-      false
-    );
-
-    if (mode === 'sms') {
-      aliraTrack('website_review_submit', { channel: 'sms' });
-      window.location.href = smsHref;
-    } else if (mode === 'email') {
-      aliraTrack('website_review_submit', { channel: 'email' });
-      window.location.href = mailHref;
+    isReviewSubmitting = true;
+    var origHtml = rBtnEmail ? rBtnEmail.innerHTML : '';
+    if (rBtnEmail) {
+      rBtnEmail.disabled = true;
+      rBtnEmail.textContent = 'Sending...';
     }
+    showReviewStatus('Sending your request...', false);
 
-    reviewForm.reset();
+    fetch('https://formsubmit.co/ajax/' + EMAIL_TO, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: 'Free Website Growth Review — ' + biz,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: email,
+        Name: name,
+        Business: biz,
+        Email: email,
+        Website_URL: validUrl,
+        Industry: rIndustry ? rIndustry.value : '',
+        Target_Market: rMarket ? rMarket.value : '',
+        Primary_Challenge: challenge,
+        Additional_Notes: rNotes && rNotes.value.trim() ? rNotes.value.trim() : 'None'
+      })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function () {
+        lastSubmittedKey = dedupeKey;
+        lastSubmittedAt = Date.now();
+        aliraTrack('website_review_submit', { channel: 'direct' });
+        showReviewStatus('Thank you! Your website review request has been sent — our team will connect with you shortly.', false);
+        reviewForm.reset();
+      })
+      .catch(function () {
+        showReviewStatus('Unable to send right now. Please email us directly at ' + EMAIL_TO + ' or call +91 9313512434.', true);
+      })
+      .finally(function () {
+        isReviewSubmitting = false;
+        if (rBtnEmail) {
+          rBtnEmail.disabled = false;
+          if (origHtml) rBtnEmail.innerHTML = origHtml;
+        }
+      });
   }
 
   reviewForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    handleReviewSubmit('sms');
+    handleReviewSubmit();
   });
 
   if (rBtnEmail) {
     rBtnEmail.addEventListener('click', function (e) {
       e.preventDefault();
-      handleReviewSubmit('sms');
+      handleReviewSubmit();
     });
   }
 

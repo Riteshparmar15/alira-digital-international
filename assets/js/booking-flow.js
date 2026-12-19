@@ -106,8 +106,16 @@
     return lines.join('\n');
   }
 
-  function prepare(mode) {
+  var isSubmitting = false;
+
+  function submitDiscovery() {
+    if (isSubmitting) return;
     var name = nameEl ? nameEl.value.trim() : '';
+    var biz = bizEl ? bizEl.value.trim() : '';
+    var market = marketEl ? marketEl.value : '';
+    var date = dateEl ? dateEl.value : '';
+    var slot = slotEl ? slotEl.value : '';
+    var channel = channelEl ? channelEl.value : '';
     var brief = briefEl ? briefEl.value.trim() : '';
 
     if (!name) {
@@ -121,45 +129,67 @@
       return;
     }
 
-    var text = buildMessage();
-    var smsHref = 'sms:' + SMS_NUMBER + '?&body=' + encodeURIComponent(text);
-    var mailHref = 'mailto:' + EMAIL_TO +
-      '?subject=' + encodeURIComponent('Discovery Call Request — ' + name) +
-      '&body=' + encodeURIComponent(text);
-
-    if (previewTextEl) previewTextEl.textContent = text;
-    if (previewEl) previewEl.classList.add('is-visible');
-    if (smsBtn) smsBtn.setAttribute('href', smsHref);
-    if (mailBtn) mailBtn.setAttribute('href', mailHref);
-
-    showStatus(
-      'Thank you! Your discovery call request is ready — our team will connect with you shortly.',
-      false
-    );
-
-    if (mode === 'sms') {
-      window.location.href = smsHref;
-    } else if (mode === 'email') {
-      window.location.href = mailHref;
+    isSubmitting = true;
+    var origHtml = prepareMailBtn ? prepareMailBtn.innerHTML : '';
+    if (prepareMailBtn) {
+      prepareMailBtn.disabled = true;
+      prepareMailBtn.textContent = 'Sending...';
     }
+    showStatus('Sending your request...', false);
 
-    form.reset();
-    if (dateEl) {
-      var todayReset = new Date().toISOString().split('T')[0];
-      dateEl.min = todayReset;
-      dateEl.value = todayReset;
-    }
+    fetch('https://formsubmit.co/ajax/' + EMAIL_TO, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: 'New Discovery Call Request — ' + name,
+        _template: 'table',
+        _captcha: 'false',
+        Name: name,
+        Business: biz || 'Not shared yet',
+        Market_Timezone: market,
+        Preferred_Date: date || 'Flexible',
+        Preferred_Time: slot,
+        Call_Platform: channel,
+        Project_Goal: brief
+      })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function () {
+        showStatus('Thank you! Your discovery call request has been sent — our team will connect with you shortly.', false);
+        form.reset();
+        if (dateEl) {
+          var todayReset = new Date().toISOString().split('T')[0];
+          dateEl.min = todayReset;
+          dateEl.value = todayReset;
+        }
+      })
+      .catch(function () {
+        showStatus('Unable to send right now. Please email us directly at ' + EMAIL_TO + ' or call +91 9313512434.', true);
+      })
+      .finally(function () {
+        isSubmitting = false;
+        if (prepareMailBtn) {
+          prepareMailBtn.disabled = false;
+          if (origHtml) prepareMailBtn.innerHTML = origHtml;
+        }
+      });
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    prepare('sms');
+    submitDiscovery();
   });
 
   if (prepareMailBtn) {
     prepareMailBtn.addEventListener('click', function (e) {
       e.preventDefault();
-      prepare('sms');
+      submitDiscovery();
     });
   }
 
