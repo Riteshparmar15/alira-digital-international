@@ -2201,3 +2201,41 @@ body:has(.burger[aria-expanded="true"]) .whatsapp-float {
     display: none;
   }
 }
+
+/* ---------- Mobile Loader & Industries Card Visibility Fix ---------- */
+@media (max-width: 640px) {
+  .loader .ld-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 10px !important;
+    line-height: 1.35;
+  }
+
+  .loader .ld-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .loader .ld-count {
+    font-size: clamp(2.25rem, 11vw, 3.25rem) !important;
+  }
+
+  .loader .ld-msg {
+    font-size: 11px !important;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1024px) {
+  #industries .segment-card {
+    transform: translateY(16px);
+  }
+
+  #industries .segment-card.is-visible,
+  #industries .segment-grid.is-visible .segment-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -132,21 +132,24 @@
     }
   }
 
-  // 4. Industries Segment Cards staggered reveal
+  // 4. Industries Segment Cards staggered reveal (per-card on mobile/desktop)
   var segmentGrid = document.querySelector('[data-segment-grid]');
   if (segmentGrid) {
+    var segCards = segmentGrid.querySelectorAll('.segment-card');
     if (reduced || !('IntersectionObserver' in window)) {
       segmentGrid.classList.add('is-visible');
+      segCards.forEach(function (c) { c.classList.add('is-visible'); });
     } else {
       var sio = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
             segmentGrid.classList.add('is-visible');
-            sio.disconnect();
+            sio.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
-      sio.observe(segmentGrid);
+      }, { rootMargin: '80px 0px', threshold: 0.01 });
+      segCards.forEach(function (c) { sio.observe(c); });
     }
   }
 
