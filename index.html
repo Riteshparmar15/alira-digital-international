@@ -1786,8 +1786,12 @@
           burger.setAttribute('aria-expanded', 'false');
           burger.classList.remove('is-open');
         }
-        document.documentElement.classList.remove('menu-open');
+        document.documentElement.classList.remove('menu-open', 'lenis-stopped');
         document.body.classList.remove('menu-open');
+        var lenis = window.__pdLenis || window.lenis || window.__lenis || null;
+        if (lenis && typeof lenis.start === 'function') {
+          lenis.start();
+        }
       }
 
       document.querySelectorAll('.mm-link[href^="#"]').forEach(function (a) {
