@@ -2239,3 +2239,67 @@ body:has(.burger[aria-expanded="true"]) .whatsapp-float {
     transform: translateY(0);
   }
 }
+
+/* ---------- Mobile Booking & Discovery Call Form Fix (#contact / #dc-date) ---------- */
+.booking-layout,
+.booking-card,
+.booking-grid,
+.booking-field {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.booking-field input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .booking-layout,
+  .booking-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .booking-card {
+    padding: 18px 16px !important;
+  }
+
+  .lead-hub-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .lead-tab-btn {
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .booking-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-actions .btn,
+  .booking-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
