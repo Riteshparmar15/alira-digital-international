@@ -98,9 +98,9 @@
       'Preferred Date: ' + (date || 'Flexible'),
       'Preferred Time Window: ' + slot,
       'Call Platform: ' + channel,
-      'Package Interest: ' + pkg,
+      (pkg ? 'Package Interest: ' + pkg : null),
       'Project Goal: ' + brief
-    ];
+    ].filter(Boolean);
     return lines.join('\n');
   }
 
