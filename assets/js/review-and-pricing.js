@@ -3,6 +3,7 @@
  */
 (function () {
   var WA_NUMBER = '919313512434';
+  var SMS_NUMBER = '+919313512434';
   var EMAIL_TO = 'info.aliradigital@gmail.com';
 
   /* ---------- 1. Loader Safeguard (Issue 8) ---------- */
@@ -153,6 +154,7 @@
   var rPreview = document.getElementById('wr-preview');
   var rPreviewText = document.getElementById('wr-preview-text');
   var rWaOpen = document.getElementById('wr-open-wa');
+  var rSmsOpen = document.getElementById('wr-open-sms');
   var rMailOpen = document.getElementById('wr-open-email');
   var rCopy = document.getElementById('wr-copy');
   var rBtnWa = document.getElementById('wr-btn-wa');
@@ -245,22 +247,25 @@
     lastSubmittedAt = now;
 
     var text = buildReviewMessage(validUrl);
-    var waHref = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    var smsHref = 'sms:' + SMS_NUMBER + '?&body=' + encodeURIComponent(text);
     var mailHref = 'mailto:' + EMAIL_TO +
       '?subject=' + encodeURIComponent('Free Website Growth Review — ' + biz) +
       '&body=' + encodeURIComponent(text);
 
     if (rPreviewText) rPreviewText.textContent = text;
     if (rPreview) rPreview.classList.add('is-visible');
-    if (rWaOpen) rWaOpen.setAttribute('href', waHref);
+    if (rSmsOpen) rSmsOpen.setAttribute('href', smsHref);
     if (rMailOpen) rMailOpen.setAttribute('href', mailHref);
 
     showReviewStatus(
-      'Your Website Growth Review request is ready. Opening your email app to send to ' + EMAIL_TO + ' — Ritesh reviews each site within 1–2 business days.',
+      'Your Website Growth Review request is ready. Opening text message to +91 9313512434 — or send via email / copy below.',
       false
     );
 
-    if (mode === 'email') {
+    if (mode === 'sms') {
+      aliraTrack('website_review_submit', { channel: 'sms' });
+      window.location.href = smsHref;
+    } else if (mode === 'email') {
       aliraTrack('website_review_submit', { channel: 'email' });
       window.location.href = mailHref;
     }
@@ -268,13 +273,13 @@
 
   reviewForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    handleReviewSubmit('email');
+    handleReviewSubmit('sms');
   });
 
   if (rBtnEmail) {
     rBtnEmail.addEventListener('click', function (e) {
       e.preventDefault();
-      handleReviewSubmit('email');
+      handleReviewSubmit('sms');
     });
   }
 

@@ -4,6 +4,7 @@
  */
 (function () {
   var WA_NUMBER = '919313512434';
+  var SMS_NUMBER = '+919313512434';
   var EMAIL_TO = 'info.aliradigital@gmail.com';
 
   var form = document.getElementById('discoveryForm');
@@ -22,6 +23,7 @@
   var previewEl = document.getElementById('dc-preview');
   var previewTextEl = document.getElementById('dc-preview-text');
   var waBtn = document.getElementById('dc-open-wa');
+  var smsBtn = document.getElementById('dc-open-sms');
   var mailBtn = document.getElementById('dc-open-email');
   var copyBtn = document.getElementById('dc-copy');
   var prepareWaBtn = document.getElementById('dc-btn-wa');
@@ -120,35 +122,37 @@
     }
 
     var text = buildMessage();
-    var waHref = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    var smsHref = 'sms:' + SMS_NUMBER + '?&body=' + encodeURIComponent(text);
     var mailHref = 'mailto:' + EMAIL_TO +
       '?subject=' + encodeURIComponent('Discovery Call Request — ' + name) +
       '&body=' + encodeURIComponent(text);
 
     if (previewTextEl) previewTextEl.textContent = text;
     if (previewEl) previewEl.classList.add('is-visible');
-    if (waBtn) waBtn.setAttribute('href', waHref);
+    if (smsBtn) smsBtn.setAttribute('href', smsHref);
     if (mailBtn) mailBtn.setAttribute('href', mailHref);
 
     showStatus(
-      'Your discovery call request is ready. Opening your email app to send to ' + EMAIL_TO + ' — or copy the brief below.',
+      'Your discovery call request is ready. Opening text message to +91 9313512434 — or send via email / copy below.',
       false
     );
 
-    if (mode === 'email') {
+    if (mode === 'sms') {
+      window.location.href = smsHref;
+    } else if (mode === 'email') {
       window.location.href = mailHref;
     }
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    prepare('email');
+    prepare('sms');
   });
 
   if (prepareMailBtn) {
     prepareMailBtn.addEventListener('click', function (e) {
       e.preventDefault();
-      prepare('email');
+      prepare('sms');
     });
   }
 
