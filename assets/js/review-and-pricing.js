@@ -256,16 +256,11 @@
     if (rMailOpen) rMailOpen.setAttribute('href', mailHref);
 
     showReviewStatus(
-      'Your manual Website Growth Review request is ready below. Opening ' +
-      (mode === 'email' ? 'your email client' : 'WhatsApp') +
-      ' — Ritesh reviews each site personally within 1–2 business days.',
+      'Your Website Growth Review request is ready. Opening your email app to send to ' + EMAIL_TO + ' — Ritesh reviews each site within 1–2 business days.',
       false
     );
 
-    if (mode === 'whatsapp') {
-      aliraTrack('website_review_submit', { channel: 'whatsapp' });
-      window.open(waHref, '_blank', 'noopener,noreferrer');
-    } else if (mode === 'email') {
+    if (mode === 'email') {
       aliraTrack('website_review_submit', { channel: 'email' });
       window.location.href = mailHref;
     }
@@ -273,17 +268,12 @@
 
   reviewForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    handleReviewSubmit('whatsapp');
+    handleReviewSubmit('email');
   });
 
-  if (rBtnWa) {
-    rBtnWa.addEventListener('click', function () {
-      handleReviewSubmit('whatsapp');
-    });
-  }
-
   if (rBtnEmail) {
-    rBtnEmail.addEventListener('click', function () {
+    rBtnEmail.addEventListener('click', function (e) {
+      e.preventDefault();
       handleReviewSubmit('email');
     });
   }

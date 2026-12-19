@@ -131,32 +131,23 @@
     if (mailBtn) mailBtn.setAttribute('href', mailHref);
 
     showStatus(
-      'Your discovery call request is ready below. Opening ' +
-      (mode === 'email' ? 'your email client' : 'WhatsApp') +
-      ' — or copy the message directly.',
+      'Your discovery call request is ready. Opening your email app to send to ' + EMAIL_TO + ' — or copy the brief below.',
       false
     );
 
-    if (mode === 'whatsapp') {
-      window.open(waHref, '_blank', 'noopener,noreferrer');
-    } else if (mode === 'email') {
+    if (mode === 'email') {
       window.location.href = mailHref;
     }
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    prepare('whatsapp');
+    prepare('email');
   });
 
-  if (prepareWaBtn) {
-    prepareWaBtn.addEventListener('click', function () {
-      prepare('whatsapp');
-    });
-  }
-
   if (prepareMailBtn) {
-    prepareMailBtn.addEventListener('click', function () {
+    prepareMailBtn.addEventListener('click', function (e) {
+      e.preventDefault();
       prepare('email');
     });
   }
