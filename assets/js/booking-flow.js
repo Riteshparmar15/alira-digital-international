@@ -114,6 +114,21 @@
 
   var isSubmitting = false;
 
+  var cachedWeb3Key = '';
+
+  function getWeb3FormsKey() {
+    if (cachedWeb3Key) return Promise.resolve(cachedWeb3Key);
+    return fetch('/api/config', { headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.json().catch(function () { return {}; }); })
+      .then(function (cfg) {
+        if (cfg && cfg.ok && cfg.key) {
+          cachedWeb3Key = cfg.key;
+          return cachedWeb3Key;
+        }
+        throw new Error((cfg && cfg.message) || 'Email service is not configured.');
+      });
+  }
+
   function submitDiscovery() {
     if (isSubmitting) return;
     var name = nameEl ? nameEl.value.trim() : '';
@@ -145,6 +160,15 @@
       return;
     }
 
+    if (botEl && botEl.checked) {
+      showStatus(
+        'Thank you for contacting ALIRA DIGITAL. Your request has been received successfully. Our team will review your information and get back to you within 1–2 business days.',
+        false
+      );
+      form.reset();
+      return;
+    }
+
     isSubmitting = true;
     var origHtml = prepareMailBtn ? prepareMailBtn.innerHTML : '';
     if (prepareMailBtn) {
@@ -153,26 +177,31 @@
     }
     showStatus('Sending your discovery call request...', false);
 
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        formType: 'discovery_call',
-        name: name,
-        email: email,
-        business: biz,
-        market: market,
-        date: date,
-        slot: slot,
-        channel: channel,
-        brief: brief,
-        botcheck: botEl && botEl.checked ? '1' : '',
-        source: window.location.href
+    getWeb3FormsKey()
+      .then(function (accessKey) {
+        var fd = new FormData();
+        fd.append('access_key', accessKey);
+        fd.append('subject', 'New Discovery Call Request — ALIRA DIGITAL');
+        fd.append('from_name', 'ALIRA DIGITAL Website');
+        fd.append('replyto', email);
+        fd.append('Form_Type', 'Book a 15-Minute Discovery Call');
+        fd.append('Customer_Name', name);
+        fd.append('Business_Name', biz || 'Not provided');
+        fd.append('Customer_Email', email);
+        fd.append('Market_Timezone', market);
+        fd.append('Preferred_Date', date || 'Flexible');
+        fd.append('Preferred_Time_Window', slot);
+        fd.append('Call_Platform', channel);
+        fd.append('Project_Goal', brief);
+        fd.append('Submission_Timestamp', new Date().toISOString());
+        fd.append('Website_Source', window.location.href);
+
+        return fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: fd
+        });
       })
-    })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) {
           return { ok: res.ok, data: data };
@@ -197,8 +226,13 @@
           );
         }
       })
-      .catch(function () {
-        showStatus('Network error while sending your request. Please check your connection and try again.', true);
+      .catch(function (err) {
+        showStatus(
+          (err && err.message && err.message.indexOf('configured') !== -1)
+            ? err.message
+            : 'Network error while sending your request. Please check your connection and try again.',
+          true
+        );
       })
       .finally(function () {
         isSubmitting = false;

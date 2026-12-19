@@ -264,26 +264,49 @@
     }
     showReviewStatus('Sending your website review request...', false);
 
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        formType: 'website_review',
-        name: name,
-        business: biz,
-        email: email,
-        url: validUrl,
-        industry: industry,
-        market: market,
-        challenge: challenge,
-        notes: notes,
-        botcheck: botEl && botEl.checked ? '1' : '',
-        source: window.location.href
+    if (botEl && botEl.checked) {
+      isReviewSubmitting = false;
+      if (rBtnEmail) {
+        rBtnEmail.disabled = false;
+        if (origHtml) rBtnEmail.innerHTML = origHtml;
+      }
+      showReviewStatus(
+        'Thank you for contacting ALIRA DIGITAL. Your request has been received successfully. Our team will review your information and get back to you within 1–2 business days.',
+        false
+      );
+      reviewForm.reset();
+      return;
+    }
+
+    fetch('/api/config', { headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.json().catch(function () { return {}; }); })
+      .then(function (cfg) {
+        if (!cfg || !cfg.ok || !cfg.key) {
+          throw new Error((cfg && cfg.message) || 'Email service is not configured.');
+        }
+        var fd = new FormData();
+        fd.append('access_key', cfg.key);
+        fd.append('subject', 'New Website Growth Review Request — ALIRA DIGITAL');
+        fd.append('from_name', 'ALIRA DIGITAL Website');
+        fd.append('replyto', email);
+        fd.append('Form_Type', 'Free Website Growth Review');
+        fd.append('Customer_Name', name);
+        fd.append('Business_Name', biz);
+        fd.append('Customer_Email', email);
+        fd.append('Website_URL', validUrl);
+        fd.append('Industry', industry);
+        fd.append('Target_Market', market);
+        fd.append('Primary_Website_Challenge', challenge);
+        fd.append('Additional_Requirements', notes || 'None specified');
+        fd.append('Submission_Timestamp', new Date().toISOString());
+        fd.append('Website_Source', window.location.href);
+
+        return fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: fd
+        });
       })
-    })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) {
           return { ok: res.ok, data: data };
@@ -306,8 +329,13 @@
           );
         }
       })
-      .catch(function () {
-        showReviewStatus('Network error while sending your request. Please check your connection and try again.', true);
+      .catch(function (err) {
+        showReviewStatus(
+          (err && err.message && err.message.indexOf('configured') !== -1)
+            ? err.message
+            : 'Network error while sending your request. Please check your connection and try again.',
+          true
+        );
       })
       .finally(function () {
         isReviewSubmitting = false;
