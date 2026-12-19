@@ -2080,3 +2080,34 @@
   align-self: flex-start;
   width: auto;
 }
+
+/* ---------- Mobile & Tablet Menu Fix (.mobile-menu) ---------- */
+.mobile-menu {
+  padding-top: 104px !important;
+  padding-bottom: max(28px, env(safe-area-inset-bottom)) !important;
+  justify-content: flex-start !important;
+  gap: 18px !important;
+  z-index: 990 !important;
+}
+
+.mobile-menu > ul {
+  margin: 0;
+  width: 100%;
+}
+
+.mobile-menu .mm-link {
+  font-size: clamp(1.2rem, 4.2vw, 1.55rem) !important;
+  padding-block: 10px !important;
+  line-height: 1.25 !important;
+}
+
+.mobile-menu .mm-foot {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+body:has(.burger[aria-expanded="true"]) .wa-float,
+body:has(.burger[aria-expanded="true"]) .whatsapp-float {
+  opacity: 0;
+  pointer-events: none;
+}
