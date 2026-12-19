@@ -133,7 +133,7 @@
     if (mailBtn) mailBtn.setAttribute('href', mailHref);
 
     showStatus(
-      'Your discovery call request is ready. Opening text message to +91 9313512434 — or send via email / copy below.',
+      'Thank you! Your discovery call request is ready — our team will connect with you shortly.',
       false
     );
 
@@ -141,6 +141,13 @@
       window.location.href = smsHref;
     } else if (mode === 'email') {
       window.location.href = mailHref;
+    }
+
+    form.reset();
+    if (dateEl) {
+      var todayReset = new Date().toISOString().split('T')[0];
+      dateEl.min = todayReset;
+      dateEl.value = todayReset;
     }
   }
 

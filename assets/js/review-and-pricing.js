@@ -258,7 +258,7 @@
     if (rMailOpen) rMailOpen.setAttribute('href', mailHref);
 
     showReviewStatus(
-      'Your Website Growth Review request is ready. Opening text message to +91 9313512434 — or send via email / copy below.',
+      'Thank you! Your website review request is ready — our team will connect with you shortly.',
       false
     );
 
@@ -269,6 +269,8 @@
       aliraTrack('website_review_submit', { channel: 'email' });
       window.location.href = mailHref;
     }
+
+    reviewForm.reset();
   }
 
   reviewForm.addEventListener('submit', function (e) {
