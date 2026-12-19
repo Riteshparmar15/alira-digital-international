@@ -2119,3 +2119,85 @@ body:has(.burger[aria-expanded="true"]) .whatsapp-float {
     pointer-events: auto !important;
   }
 }
+
+/* ---------- Comprehensive Mobile UI/UX Polish (<= 640px & <= 380px) ---------- */
+@media (max-width: 640px) {
+  .pad,
+  main > section.pad {
+    padding-block: clamp(44px, 9vw, 64px);
+  }
+
+  .division-card,
+  .trust-value-item,
+  .trust-unified,
+  #industries .segment-card,
+  #markets .market-card,
+  #process .process-step,
+  .process-stage-panel {
+    padding: 18px 16px;
+  }
+
+  .division-visual {
+    height: 176px;
+    padding: 10px;
+  }
+
+  .dv-node {
+    padding: 5px 8px;
+    font-size: 0.56rem;
+  }
+
+  .dv-node--center {
+    padding: 6px 10px;
+  }
+
+  .ps-pipe-bar {
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+  }
+
+  .ps-visual--discover {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trust-unified__hub {
+    height: 192px;
+  }
+
+  .tu-orbit--2,
+  .tu-orbit--3 {
+    right: 12%;
+  }
+
+  .tu-orbit--5,
+  .tu-orbit--6 {
+    left: 12%;
+  }
+
+  .markets-map {
+    padding: 14px 12px 10px;
+  }
+
+  .markets-map__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  #process .process-step {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dv-node {
+    font-size: 0.52rem;
+    padding: 4px 6px;
+  }
+
+  .dv-float-badge {
+    display: none;
+  }
+}
