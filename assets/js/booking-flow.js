@@ -11,6 +11,7 @@
   if (!form) return;
 
   var nameEl = document.getElementById('dc-name');
+  var emailEl = document.getElementById('dc-email');
   var bizEl = document.getElementById('dc-business');
   var marketEl = document.getElementById('dc-market');
   var dateEl = document.getElementById('dc-date');
@@ -18,6 +19,7 @@
   var channelEl = document.getElementById('dc-channel');
   var pkgEl = document.getElementById('dc-package');
   var briefEl = document.getElementById('dc-brief');
+  var botEl = document.getElementById('dc-botcheck');
 
   var statusEl = document.getElementById('dc-status');
   var previewEl = document.getElementById('dc-preview');
@@ -106,25 +108,39 @@
     return lines.join('\n');
   }
 
+  function isValidEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
+  }
+
   var isSubmitting = false;
 
   function submitDiscovery() {
     if (isSubmitting) return;
     var name = nameEl ? nameEl.value.trim() : '';
+    var email = emailEl ? emailEl.value.trim() : '';
     var biz = bizEl ? bizEl.value.trim() : '';
-    var market = marketEl ? marketEl.value : '';
+    var market = marketEl ? marketEl.value.trim() : '';
     var date = dateEl ? dateEl.value : '';
-    var slot = slotEl ? slotEl.value : '';
-    var channel = channelEl ? channelEl.value : '';
+    var slot = slotEl ? slotEl.value.trim() : '';
+    var channel = channelEl ? channelEl.value.trim() : '';
     var brief = briefEl ? briefEl.value.trim() : '';
 
     if (!name) {
-      showStatus('Please enter your name so we know who we are speaking with.', true);
+      showStatus('Please enter your full name.', true);
       if (nameEl) nameEl.focus();
       return;
     }
+    if (!email || !isValidEmail(email)) {
+      showStatus('Please enter a valid email address so we can send your confirmation.', true);
+      if (emailEl) emailEl.focus();
+      return;
+    }
+    if (!market || !slot || !channel) {
+      showStatus('Please select your market timezone, preferred time window, and call platform.', true);
+      return;
+    }
     if (!brief) {
-      showStatus('Please add a short note on your business and what you need from your website.', true);
+      showStatus('Please add a short note on what your website should achieve.', true);
       if (briefEl) briefEl.focus();
       return;
     }
@@ -135,47 +151,54 @@
       prepareMailBtn.disabled = true;
       prepareMailBtn.textContent = 'Sending...';
     }
-    showStatus('Sending your request...', false);
+    showStatus('Sending your discovery call request...', false);
 
-    var fd = new FormData();
-    fd.append('_subject', 'New Discovery Call Request — ' + name);
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('Name', name);
-    fd.append('Business', biz || 'Not shared yet');
-    fd.append('Market_Timezone', market);
-    fd.append('Preferred_Date', date || 'Flexible');
-    fd.append('Preferred_Time', slot);
-    fd.append('Call_Platform', channel);
-    fd.append('Project_Goal', brief);
-
-    fetch('https://formsubmit.co/ajax/' + EMAIL_TO, {
+    fetch('/api/contact', {
       method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: fd
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        formType: 'discovery_call',
+        name: name,
+        email: email,
+        business: biz,
+        market: market,
+        date: date,
+        slot: slot,
+        channel: channel,
+        brief: brief,
+        botcheck: botEl && botEl.checked ? '1' : '',
+        source: window.location.href
+      })
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) {
-          return { ok: res.ok, status: res.status, data: data };
+          return { ok: res.ok, data: data };
         });
       })
       .then(function (r) {
-        if (r.ok || (r.data && (r.data.success === 'true' || r.data.success === true))) {
-          showStatus('Thank you! Your discovery call request has been sent — our team will connect with you shortly.', false);
+        if (r.ok && r.data && r.data.success) {
+          showStatus(
+            'Thank you for contacting ALIRA DIGITAL. Your request has been received successfully. Our team will review your information and get back to you within 1–2 business days.',
+            false
+          );
           form.reset();
           if (dateEl) {
             var todayReset = new Date().toISOString().split('T')[0];
             dateEl.min = todayReset;
             dateEl.value = todayReset;
           }
-        } else if (r.data && r.data.message && /activat/i.test(r.data.message)) {
-          showStatus('One-time setup needed: please open info.aliradigital@gmail.com and click the FormSubmit activation link.', true);
         } else {
-          showStatus((r.data && r.data.message) ? r.data.message : ('Unable to send right now. Please email ' + EMAIL_TO + ' or call +91 9313512434.'), true);
+          showStatus(
+            (r.data && r.data.message) ? r.data.message : ('Unable to send your request right now. Please email ' + EMAIL_TO + ' or call +91 9313512434.'),
+            true
+          );
         }
       })
       .catch(function () {
-        showStatus('Unable to send right now. Please email us directly at ' + EMAIL_TO + ' or call +91 9313512434.', true);
+        showStatus('Network error while sending your request. Please check your connection and try again.', true);
       })
       .finally(function () {
         isSubmitting = false;

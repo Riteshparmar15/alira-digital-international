@@ -1453,6 +1453,8 @@
             <div class="lead-tab-panel is-active" id="panel-review" role="tabpanel" aria-labelledby="tab-review"
               data-lead-panel="review">
               <form id="reviewForm" novalidate>
+                <input type="checkbox" name="botcheck" id="wr-botcheck" tabindex="-1" autocomplete="off"
+                  aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none">
                 <h3>Discover What Your Website Could Be Doing Better.</h3>
                 <p>Get a professional review of your website across 6 key areas and discover opportunities to improve
                   design, performance, UX and enquiry generation.</p>
@@ -1534,6 +1536,8 @@
             <div class="lead-tab-panel" id="panel-call" role="tabpanel" aria-labelledby="tab-call"
               data-lead-panel="call" hidden>
               <form id="discoveryForm" novalidate>
+                <input type="checkbox" name="botcheck" id="dc-botcheck" tabindex="-1" autocomplete="off"
+                  aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none">
                 <h3>Book a 15-Minute Discovery Call</h3>
                 <p>Schedule a focused 15-minute strategy call to discuss your website design, digital marketing, or AI
                   automation goals with our team.</p>
@@ -1542,6 +1546,11 @@
                     <label for="dc-name">Your Name *</label>
                     <input id="dc-name" name="name" type="text" required autocomplete="name"
                       placeholder="e.g. Sarah Jenkins">
+                  </div>
+                  <div class="booking-field">
+                    <label for="dc-email">Email Address *</label>
+                    <input id="dc-email" name="email" type="email" required autocomplete="email"
+                      placeholder="you@business.com">
                   </div>
                   <div class="booking-field">
                     <label for="dc-business">Business Name / Current Website</label>

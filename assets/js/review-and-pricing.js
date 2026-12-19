@@ -213,6 +213,11 @@
     var rawUrl = rUrl ? rUrl.value.trim() : '';
     var challenge = rChallenge ? rChallenge.value.trim() : '';
 
+    var industry = rIndustry ? rIndustry.value.trim() : '';
+    var market = rMarket ? rMarket.value.trim() : '';
+    var notes = rNotes ? rNotes.value.trim() : '';
+    var botEl = document.getElementById('wr-botcheck');
+
     if (!name) {
       showReviewStatus('Please enter your name.', true);
       if (rName) rName.focus();
@@ -224,7 +229,7 @@
       return;
     }
     if (!email || !isValidEmail(email)) {
-      showReviewStatus('Please enter a valid email address so we can send your manual review.', true);
+      showReviewStatus('Please enter a valid email address so we can send your review.', true);
       if (rEmail) rEmail.focus();
       return;
     }
@@ -232,6 +237,10 @@
     if (!validUrl) {
       showReviewStatus('Please enter a valid website URL (e.g. yourbusiness.com).', true);
       if (rUrl) rUrl.focus();
+      return;
+    }
+    if (!industry || !market) {
+      showReviewStatus('Please select both your industry and target market.', true);
       return;
     }
     if (!challenge) {
@@ -253,47 +262,52 @@
       rBtnEmail.disabled = true;
       rBtnEmail.textContent = 'Sending...';
     }
-    showReviewStatus('Sending your request...', false);
+    showReviewStatus('Sending your website review request...', false);
 
-    var fd = new FormData();
-    fd.append('_subject', 'Free Website Growth Review — ' + biz);
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('_replyto', email);
-    fd.append('Name', name);
-    fd.append('Business', biz);
-    fd.append('Email', email);
-    fd.append('Website_URL', validUrl);
-    fd.append('Industry', rIndustry ? rIndustry.value : '');
-    fd.append('Target_Market', rMarket ? rMarket.value : '');
-    fd.append('Primary_Challenge', challenge);
-    fd.append('Additional_Notes', rNotes && rNotes.value.trim() ? rNotes.value.trim() : 'None');
-
-    fetch('https://formsubmit.co/ajax/' + EMAIL_TO, {
+    fetch('/api/contact', {
       method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: fd
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        formType: 'website_review',
+        name: name,
+        business: biz,
+        email: email,
+        url: validUrl,
+        industry: industry,
+        market: market,
+        challenge: challenge,
+        notes: notes,
+        botcheck: botEl && botEl.checked ? '1' : '',
+        source: window.location.href
+      })
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) {
-          return { ok: res.ok, status: res.status, data: data };
+          return { ok: res.ok, data: data };
         });
       })
       .then(function (r) {
-        if (r.ok || (r.data && (r.data.success === 'true' || r.data.success === true))) {
+        if (r.ok && r.data && r.data.success) {
           lastSubmittedKey = dedupeKey;
           lastSubmittedAt = Date.now();
-          aliraTrack('website_review_submit', { channel: 'direct' });
-          showReviewStatus('Thank you! Your website review request has been sent — our team will connect with you shortly.', false);
+          aliraTrack('website_review_submit', { channel: 'web3forms' });
+          showReviewStatus(
+            'Thank you for contacting ALIRA DIGITAL. Your request has been received successfully. Our team will review your information and get back to you within 1–2 business days.',
+            false
+          );
           reviewForm.reset();
-        } else if (r.data && r.data.message && /activat/i.test(r.data.message)) {
-          showReviewStatus('One-time setup needed: please open info.aliradigital@gmail.com and click the FormSubmit activation link.', true);
         } else {
-          showReviewStatus((r.data && r.data.message) ? r.data.message : ('Unable to send right now. Please email ' + EMAIL_TO + ' or call +91 9313512434.'), true);
+          showReviewStatus(
+            (r.data && r.data.message) ? r.data.message : ('Unable to send your request right now. Please email ' + EMAIL_TO + ' or call +91 9313512434.'),
+            true
+          );
         }
       })
       .catch(function () {
-        showReviewStatus('Unable to send right now. Please email us directly at ' + EMAIL_TO + ' or call +91 9313512434.', true);
+        showReviewStatus('Network error while sending your request. Please check your connection and try again.', true);
       })
       .finally(function () {
         isReviewSubmitting = false;
