@@ -137,36 +137,41 @@
     }
     showStatus('Sending your request...', false);
 
+    var fd = new FormData();
+    fd.append('_subject', 'New Discovery Call Request — ' + name);
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('Name', name);
+    fd.append('Business', biz || 'Not shared yet');
+    fd.append('Market_Timezone', market);
+    fd.append('Preferred_Date', date || 'Flexible');
+    fd.append('Preferred_Time', slot);
+    fd.append('Call_Platform', channel);
+    fd.append('Project_Goal', brief);
+
     fetch('https://formsubmit.co/ajax/' + EMAIL_TO, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        _subject: 'New Discovery Call Request — ' + name,
-        _template: 'table',
-        _captcha: 'false',
-        Name: name,
-        Business: biz || 'Not shared yet',
-        Market_Timezone: market,
-        Preferred_Date: date || 'Flexible',
-        Preferred_Time: slot,
-        Call_Platform: channel,
-        Project_Goal: brief
-      })
+      headers: { 'Accept': 'application/json' },
+      body: fd
     })
       .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, status: res.status, data: data };
+        });
       })
-      .then(function () {
-        showStatus('Thank you! Your discovery call request has been sent — our team will connect with you shortly.', false);
-        form.reset();
-        if (dateEl) {
-          var todayReset = new Date().toISOString().split('T')[0];
-          dateEl.min = todayReset;
-          dateEl.value = todayReset;
+      .then(function (r) {
+        if (r.ok || (r.data && (r.data.success === 'true' || r.data.success === true))) {
+          showStatus('Thank you! Your discovery call request has been sent — our team will connect with you shortly.', false);
+          form.reset();
+          if (dateEl) {
+            var todayReset = new Date().toISOString().split('T')[0];
+            dateEl.min = todayReset;
+            dateEl.value = todayReset;
+          }
+        } else if (r.data && r.data.message && /activat/i.test(r.data.message)) {
+          showStatus('One-time setup needed: please open info.aliradigital@gmail.com and click the FormSubmit activation link.', true);
+        } else {
+          showStatus((r.data && r.data.message) ? r.data.message : ('Unable to send right now. Please email ' + EMAIL_TO + ' or call +91 9313512434.'), true);
         }
       })
       .catch(function () {

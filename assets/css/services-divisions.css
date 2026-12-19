@@ -2082,6 +2082,10 @@
 }
 
 /* ---------- Mobile & Tablet Menu Fix (.mobile-menu) ---------- */
+.site-header {
+  z-index: 1000 !important;
+}
+
 .mobile-menu {
   padding-top: 104px !important;
   padding-bottom: max(28px, env(safe-area-inset-bottom)) !important;

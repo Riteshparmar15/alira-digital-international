@@ -255,37 +255,42 @@
     }
     showReviewStatus('Sending your request...', false);
 
+    var fd = new FormData();
+    fd.append('_subject', 'Free Website Growth Review — ' + biz);
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('_replyto', email);
+    fd.append('Name', name);
+    fd.append('Business', biz);
+    fd.append('Email', email);
+    fd.append('Website_URL', validUrl);
+    fd.append('Industry', rIndustry ? rIndustry.value : '');
+    fd.append('Target_Market', rMarket ? rMarket.value : '');
+    fd.append('Primary_Challenge', challenge);
+    fd.append('Additional_Notes', rNotes && rNotes.value.trim() ? rNotes.value.trim() : 'None');
+
     fetch('https://formsubmit.co/ajax/' + EMAIL_TO, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        _subject: 'Free Website Growth Review — ' + biz,
-        _template: 'table',
-        _captcha: 'false',
-        _replyto: email,
-        Name: name,
-        Business: biz,
-        Email: email,
-        Website_URL: validUrl,
-        Industry: rIndustry ? rIndustry.value : '',
-        Target_Market: rMarket ? rMarket.value : '',
-        Primary_Challenge: challenge,
-        Additional_Notes: rNotes && rNotes.value.trim() ? rNotes.value.trim() : 'None'
-      })
+      headers: { 'Accept': 'application/json' },
+      body: fd
     })
       .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, status: res.status, data: data };
+        });
       })
-      .then(function () {
-        lastSubmittedKey = dedupeKey;
-        lastSubmittedAt = Date.now();
-        aliraTrack('website_review_submit', { channel: 'direct' });
-        showReviewStatus('Thank you! Your website review request has been sent — our team will connect with you shortly.', false);
-        reviewForm.reset();
+      .then(function (r) {
+        if (r.ok || (r.data && (r.data.success === 'true' || r.data.success === true))) {
+          lastSubmittedKey = dedupeKey;
+          lastSubmittedAt = Date.now();
+          aliraTrack('website_review_submit', { channel: 'direct' });
+          showReviewStatus('Thank you! Your website review request has been sent — our team will connect with you shortly.', false);
+          reviewForm.reset();
+        } else if (r.data && r.data.message && /activat/i.test(r.data.message)) {
+          showReviewStatus('One-time setup needed: please open info.aliradigital@gmail.com and click the FormSubmit activation link.', true);
+        } else {
+          showReviewStatus((r.data && r.data.message) ? r.data.message : ('Unable to send right now. Please email ' + EMAIL_TO + ' or call +91 9313512434.'), true);
+        }
       })
       .catch(function () {
         showReviewStatus('Unable to send right now. Please email us directly at ' + EMAIL_TO + ' or call +91 9313512434.', true);
