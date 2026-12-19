@@ -2308,71 +2308,39 @@ body:has(.burger[aria-expanded="true"]) .whatsapp-float {
   }
 }
 
-/* ---------- Footer Looping Logo Marquee ---------- */
-.foot-logo-loop {
-  margin-top: clamp(28px, 4vw, 44px);
-  padding-block: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+/* ---------- Footer ALIRA Logo 3D Flip Loop ---------- */
+.site-footer .foot-brand .logo {
+  perspective: 800px;
+  display: inline-flex;
 }
 
-.foot-logo-track {
-  display: flex;
-  align-items: center;
-  gap: clamp(28px, 4vw, 52px);
-  width: max-content;
-  will-change: transform;
-  animation: footLogoMarquee 24s linear infinite;
+.site-footer .foot-brand .logo-brand {
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  animation: aliraLogoFlipLoop 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-.foot-logo-loop:hover .foot-logo-track {
+.site-footer .foot-brand .logo:hover .logo-brand {
   animation-play-state: paused;
 }
 
-.foot-logo-item {
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.72;
-  transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
-}
-
-.foot-logo-item:hover {
-  opacity: 1;
-  transform: scale(1.04);
-}
-
-.foot-logo-item img {
-  height: 30px;
-  width: auto;
-  display: block;
-}
-
-.foot-logo-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent-soft);
-  opacity: 0.55;
-  flex: 0 0 auto;
-}
-
-@keyframes footLogoMarquee {
-  0% {
-    transform: translate3d(0, 0, 0);
+@keyframes aliraLogoFlipLoop {
+  0%, 58% {
+    transform: rotateY(0deg) scale(1);
+    filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0));
   }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+  72% {
+    transform: rotateY(180deg) scale(1.06);
+    filter: drop-shadow(0 6px 18px rgba(52, 211, 153, 0.32));
   }
-}
-
-.site-footer .foot-bottom--unified {
-  margin-top: 0;
+  88%, 100% {
+    transform: rotateY(360deg) scale(1);
+    filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foot-logo-track {
+  .site-footer .foot-brand .logo-brand {
     animation: none !important;
   }
 }
