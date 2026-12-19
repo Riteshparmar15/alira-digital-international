@@ -2111,3 +2111,11 @@ body:has(.burger[aria-expanded="true"]) .whatsapp-float {
   opacity: 0;
   pointer-events: none;
 }
+
+@media (max-width: 1024px) {
+  .site-header.is-hidden {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}

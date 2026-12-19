@@ -1776,7 +1776,7 @@
 
   <script>
     (function () {
-      var FLOW = ['top', 'services', 'industries', 'work', 'pricing', 'process', 'about', 'contact'];
+      var FLOW = ['top', 'trust-value', 'services', 'industries', 'work', 'process', 'about', 'contact'];
 
       function closeMobile() {
         var menu = document.getElementById('mobileMenu');
@@ -1822,13 +1822,13 @@
           window.ScrollTrigger.refresh();
         }
         revealContainer(el);
-        var flowId = id === 'book-call' ? 'contact' : (id === 'markets' ? 'industries' : id);
+        var flowId = id === 'book-call' ? 'contact' : (id === 'markets' ? 'industries' : (id === 'trust-value' ? 'trust' : id));
         var lenis = window.__pdLenis || window.lenis || window.__lenis || null;
-        var targetTop = id === 'top' ? 0 : el;
-        if (lenis && typeof lenis.scrollTo === 'function') {
-          lenis.scrollTo(targetTop, { offset: 0, duration: 0.95 });
+        var headerOffset = id === 'top' ? 0 : -88;
+        if (lenis && typeof lenis.scrollTo === 'function' && !lenis.isStopped) {
+          lenis.scrollTo(id === 'top' ? 0 : el, { offset: headerOffset, duration: 0.9 });
         } else {
-          var top = id === 'top' ? 0 : (el.getBoundingClientRect().top + window.pageYOffset);
+          var top = id === 'top' ? 0 : (el.getBoundingClientRect().top + window.pageYOffset - 88);
           window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
         }
         if (push !== false) {
@@ -1870,7 +1870,7 @@
             break;
           }
         }
-        setActive(active);
+        setActive(active === 'trust-value' ? 'trust' : active);
       }
 
       var scrollTick = false;
