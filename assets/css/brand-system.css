@@ -316,6 +316,11 @@ main > section.pad {
 /* ---------- Loader — quieter, brand-aligned ---------- */
 .loader {
   background: #071416;
+  z-index: 2000 !important;
+}
+
+.transition {
+  z-index: 2010 !important;
 }
 
 .loader .ld-top {
