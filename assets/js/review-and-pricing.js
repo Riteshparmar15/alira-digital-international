@@ -131,11 +131,16 @@
     }
   }, true);
 
-  if (window.location.hash === '#book-call') {
-    setLeadTab('call');
-  } else if (window.location.hash === '#website-review') {
-    setLeadTab('review');
+  function syncLeadTabFromHash() {
+    if (window.location.hash === '#book-call') {
+      setLeadTab('call');
+    } else if (window.location.hash === '#website-review') {
+      setLeadTab('review');
+    }
   }
+
+  syncLeadTabFromHash();
+  window.addEventListener('hashchange', syncLeadTabFromHash);
 
   /* ---------- 4. Free Website Growth Review Form (Issue 7) ---------- */
   var reviewForm = document.getElementById('reviewForm');

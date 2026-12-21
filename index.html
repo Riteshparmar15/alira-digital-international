@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="/assets/css/services-divisions.css?v=1">
   <script src="/local-demo.js?v=9" defer></script>
   <script src="/assets/js/booking-flow.js?v=2" defer></script>
-  <script src="/assets/js/review-and-pricing.js?v=1" defer></script>
+  <script src="/assets/js/review-and-pricing.js?v=2" defer></script>
   <script src="/assets/js/services-divisions.js?v=1" defer></script>
 </head>
 
@@ -1811,6 +1811,13 @@
       function scrollToId(id, push) {
         var el = document.getElementById(id);
         if (!el) return;
+        if (id === 'book-call') {
+          var callTab = document.querySelector('[data-lead-tab="call"]');
+          if (callTab && !callTab.classList.contains('is-active')) callTab.click();
+        } else if (id === 'website-review') {
+          var reviewTab = document.querySelector('[data-lead-tab="review"]');
+          if (reviewTab && !reviewTab.classList.contains('is-active')) reviewTab.click();
+        }
         if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
           window.ScrollTrigger.refresh();
         }
@@ -1923,9 +1930,10 @@
       } else if (location.hash && location.hash.length > 1) {
         var boot = location.hash.slice(1);
         if (document.getElementById(boot)) {
-          setTimeout(function () { scrollToId(boot, false); }, 60);
+          setTimeout(function () { scrollToId(boot, false); }, 120);
           window.addEventListener('load', function () {
-            setTimeout(function () { scrollToId(boot, false); }, 440);
+            setTimeout(function () { scrollToId(boot, false); }, 480);
+            setTimeout(function () { scrollToId(boot, false); }, 1050);
           });
         }
       } else {
